@@ -1,9 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Entries from '../components/Entries.astro';
-import {posts,channels} from '../lib/blog';
+import {posts,channels,sitePath} from '../lib/blog';
 const entries=await posts();
 ---
 <Layout><section class="hero"><span class="kicker">个人博客 / 01</span><h1>下班后记<span>。</span></h1><p>记下 AI 工具怎么用、系统故障怎么查，也记一点下班以后的生活。</p></section>
-<section aria-labelledby="sections"><h2 id="sections">三个栏目</h2><div class="grid">{channels.map((c,i)=><a class="tile" href={'/topics/'+c.id+'/'}><span class="kicker">0{i+1} <span aria-hidden="true">↗</span></span><strong>{c.label}</strong><span>{c.detail}</span></a>)}</div></section>
+<section aria-labelledby="sections"><h2 id="sections">三个栏目</h2><div class="grid">{channels.map((c,i)=><a class="tile" href={sitePath('topics/'+c.id+'/')}><span class="kicker">0{i+1} <span aria-hidden="true">↗</span></span><strong>{c.label}</strong><span>{c.detail}</span></a>)}</div></section>
 <section aria-labelledby="latest"><h2 id="latest">最新文章</h2><Entries entries={entries.slice(0,8)}/></section></Layout>

@@ -1,3 +1,4 @@
 import { defineConfig } from 'astro/config';
 const site = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL);
-export default defineConfig({output:'static', ...(site ? {site} : {})});
+const base = process.env.SITE_BASE || '/';
+export default defineConfig({output:'static', base, ...(site ? {site} : {})});

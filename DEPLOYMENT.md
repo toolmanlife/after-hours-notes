@@ -8,7 +8,14 @@
 - `npm ci`（如果还没有锁文件，用 `npm install`）
 - `npm run dev` 预览；`npm test` 构建并检查路由及草稿隔离。
 
-## GitHub → Vercel
+## GitHub Pages（当前发布方式）
+
+在仓库的 Settings → Pages → Build and deployment 中，将 Source 设为 GitHub Actions。然后在 Actions 里运行 Deploy Astro to GitHub Pages。之后推送 main 会自动重新部署。
+默认网站地址：https://toolmanlife.github.io/after-hours-notes/ 。若改为自定义域名，请同步修改工作流中的 SITE_URL 和 SITE_BASE。
+
+GitHub Pages 只接收构建后的 dist。公开仓库的原始文件和提交历史仍可被访问，draft: true 不是保密措施；新草稿不要提交到这里。
+
+## GitHub → Vercel（可选）
 
 1. 创建独立的个人私有 GitHub 仓库（例如 `after-hours-notes`）。把项目根目录提交到 `main`。
 2. 在 Vercel 导入该仓库。只给 Vercel GitHub App 授权这一个仓库。Framework Preset 选 Astro，Build Command 为 `npm run build`，Output Directory 为 `dist`。

@@ -1,5 +1,5 @@
 ---
-import {dates} from '../lib/blog';
+import {dates,sitePath} from '../lib/blog';
 const {entries,empty='这个栏目还没有公开文章。'}=Astro.props;
 ---
-{entries.length ? <ul class="entries">{entries.map((p: any)=><li><span class="kicker">{p.data.category} · <time datetime={p.data.date.toISOString()}>{dates.format(p.data.date)}</time></span><h3><a href={'/blog/'+p.id+'/'}>{p.data.title}</a></h3><p>{p.data.description}</p></li>)}</ul> : <p class="empty">{empty}</p>}
+{entries.length ? <ul class="entries">{entries.map((p: any)=><li><span class="kicker">{p.data.category} · <time datetime={p.data.date.toISOString()}>{dates.format(p.data.date)}</time></span><h3><a href={sitePath('blog/'+p.id+'/')}>{p.data.title}</a></h3><p>{p.data.description}</p></li>)}</ul> : <p class="empty">{empty}</p>}
