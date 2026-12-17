@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Entries from '../../components/Entries.astro';
+import {channels,posts} from '../../lib/blog';
+export function getStaticPaths(){return channels.map(c=>({params:{topic:c.id},props:{channel:c}}));}
+const {channel}=Astro.props;
+const entries=(await posts()).filter(p=>p.data.category===channel.label);
+---
+<Layout title={channel.label+' | 下班后记'} description={channel.detail}><section class="heading"><span class="kicker">栏目</span><h1>{channel.label}</h1><p>{channel.detail}</p></section><Entries entries={entries}/></Layout>
